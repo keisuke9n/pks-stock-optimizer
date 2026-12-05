@@ -343,9 +343,21 @@ function run(){
   },200);
 }
 
+// 括弧の抜けなど崩れたJSONから、カテゴリ名の後ろにある {"name":…,"energy":…} を拾う
+function lenient(t){
+  const keys=[['curry',/"?(curry|カレー(?:・シチュー)?)"?\s*:/g],['salad',/"?(salad|サラダ)"?\s*:/g],['dessert',/"?(dessert|デザート(?:・ドリンク)?)"?\s*:/g]];
+  const marks=[];for(const [c,re] of keys)for(const m of t.matchAll(re))marks.push([m.index,c]);
+  if(!marks.length)return null;marks.sort((a,b)=>a[0]-b[0]);const o={};
+  marks.forEach(([pos,c],i)=>{const seg=t.slice(pos,i+1<marks.length?marks[i+1][0]:t.length);
+    for(const m of seg.matchAll(/\{[^{}]*\}/g)){const nm=m[0].match(/"(?:name|料理名)"\s*:\s*"([^"]*)"/),en=m[0].match(/"(?:energy|エナジー)"\s*:\s*"?([\d,，]+)/);
+      if(nm)(o[c]=o[c]||[]).push({name:nm[1],energy:en?en[1]:0})}});
+  return Object.keys(o).length?o:null;
+}
 function importJson(txt){
   const msg=$('jmsg');let o;
-  try{o=JSON.parse(String(txt).trim().replace(/^```(?:json)?\s*|\s*```$/g,''))}catch(_){msg.textContent='JSONとして読めませんでした。{ から } までを貼り付けてください。';msg.className='bad';return}
+  let fixed=false;const t=String(txt).trim().replace(/^```(?:json)?\s*|\s*```$/g,'').replace(/[“”„‟″＂]/g,'"').replace(/[‘’]/g,"'");
+  try{o=JSON.parse(t)}catch(_){o=lenient(t);fixed=true}
+  if(!o){msg.textContent='JSONとして読めませんでした。{ から } までを貼り付けてください。';msg.className='bad';return}
   const alias={curry:['curry','カレー','カレー・シチュー'],salad:['salad','サラダ'],dessert:['dessert','デザート','デザート・ドリンク']};
   const names=D.recipes.map(r=>[norm(r.name),r]),np={},bad=[];let n=0;
   for(const [c] of CATS){const key=alias[c].find(k=>Array.isArray(o?.[k]));const arr=key?o[key]:[];
@@ -355,7 +367,7 @@ function importJson(txt){
     got.sort((a,b)=>b.energy-a.energy);np[c]=got.slice(0,SLOTS);n+=np[c].length}
   if(!n){msg.textContent='読み込めるレシピがありませんでした。'+(bad.length?'見つからない料理名: '+bad.join('、'):'');msg.className='bad';return}
   S.picks=np;S.sample=false;save();renderPicks();run();
-  msg.textContent=`${n}品を読み込みました。上の欄で値を確認してください。`+(bad.length?` 見つからなかった料理名: ${bad.join('、')}`:'');msg.className=bad.length?'bad':'mute';
+  msg.textContent=`${n}品を読み込みました${fixed?'（形式の崩れを補正しました）':''}。上の欄で値を確認してください。`+(bad.length?` 見つからなかった料理名: ${bad.join('、')}`:'');msg.className=bad.length?'bad':'mute';
 }
 async function copyText(btn,txt,label){try{await navigator.clipboard.writeText(txt);btn.textContent='コピーしました'}catch(_){btn.textContent='コピーできませんでした'}setTimeout(()=>btn.textContent=label,1800)}
 
