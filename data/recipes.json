@@ -1,0 +1,850 @@
+{
+ "version": "2026-12-05",
+ "source": "game8.jp ポケモンスリープ攻略 料理レシピ一覧（2026-12-04更新）を元に作成",
+ "ingredients": [
+  {
+   "id": "apple",
+   "name": "とくせんリンゴ",
+   "short": "リンゴ",
+   "color": "#d8312a"
+  },
+  {
+   "id": "ginger",
+   "name": "あったかジンジャー",
+   "short": "ジンジャー",
+   "color": "#e0ad5a"
+  },
+  {
+   "id": "egg",
+   "name": "とくせんエッグ",
+   "short": "エッグ",
+   "color": "#e8dcc8"
+  },
+  {
+   "id": "potato",
+   "name": "ほっこりポテト",
+   "short": "ポテト",
+   "color": "#c99a5b"
+  },
+  {
+   "id": "pumpkin",
+   "name": "ずっしりカボチャ",
+   "short": "カボチャ",
+   "color": "#e98a2a"
+  },
+  {
+   "id": "leek",
+   "name": "ふといながねぎ",
+   "short": "ネギ",
+   "color": "#5f9e3a"
+  },
+  {
+   "id": "mushroom",
+   "name": "あじわいキノコ",
+   "short": "キノコ",
+   "color": "#7a4b33"
+  },
+  {
+   "id": "milk",
+   "name": "モーモーミルク",
+   "short": "ミルク",
+   "color": "#9cc0ea"
+  },
+  {
+   "id": "cacao",
+   "name": "リラックスカカオ",
+   "short": "カカオ",
+   "color": "#8a4a22"
+  },
+  {
+   "id": "honey",
+   "name": "あまいミツ",
+   "short": "ミツ",
+   "color": "#f0aa10"
+  },
+  {
+   "id": "oil",
+   "name": "ピュアなオイル",
+   "short": "オイル",
+   "color": "#bfc83c"
+  },
+  {
+   "id": "herb",
+   "name": "げきからハーブ",
+   "short": "ハーブ",
+   "color": "#b8263f"
+  },
+  {
+   "id": "meat",
+   "name": "マメミート",
+   "short": "マメミート",
+   "color": "#de744c"
+  },
+  {
+   "id": "coffee",
+   "name": "めざましコーヒー",
+   "short": "コーヒー",
+   "color": "#5b3a24"
+  },
+  {
+   "id": "soy",
+   "name": "ワカクサ大豆",
+   "short": "大豆",
+   "color": "#d2bb85"
+  },
+  {
+   "id": "corn",
+   "name": "ワカクサコーン",
+   "short": "コーン",
+   "color": "#e9cc1c"
+  },
+  {
+   "id": "tomato",
+   "name": "あんみんトマト",
+   "short": "トマト",
+   "color": "#ec4b3d"
+  },
+  {
+   "id": "avocado",
+   "name": "つやつやアボカド",
+   "short": "アボカド",
+   "color": "#74c43e"
+  },
+  {
+   "id": "tail",
+   "name": "おいしいシッポ",
+   "short": "シッポ",
+   "color": "#e98fa8"
+  },
+  {
+   "id": "nut",
+   "name": "ひとくちナッツ",
+   "short": "ナッツ",
+   "color": "#a87a4c"
+  }
+ ],
+ "recipes": [
+  {
+   "cat": "curry",
+   "name": "とびはねるカレーうどん",
+   "req": {
+    "meat": 20,
+    "herb": 22,
+    "ginger": 39,
+    "mushroom": 31
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "しんりょくアボカドグラタン",
+   "req": {
+    "milk": 41,
+    "potato": 20,
+    "oil": 32,
+    "avocado": 22
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "いあいぎりすき焼きカレー",
+   "req": {
+    "meat": 26,
+    "leek": 27,
+    "egg": 22,
+    "honey": 26
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "めざめるパワーシチュー",
+   "req": {
+    "soy": 28,
+    "tomato": 25,
+    "mushroom": 23,
+    "coffee": 16
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "なりきりバケッチャシチュー",
+   "req": {
+    "meat": 16,
+    "potato": 18,
+    "mushroom": 25,
+    "pumpkin": 10
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "れんごくコーンキーマカレー",
+   "req": {
+    "meat": 24,
+    "herb": 27,
+    "ginger": 12,
+    "corn": 14
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ワカクサカレーパン",
+   "req": {
+    "soy": 8,
+    "oil": 15,
+    "herb": 20,
+    "ginger": 20
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ニンジャカレー",
+   "req": {
+    "soy": 24,
+    "meat": 9,
+    "leek": 12,
+    "mushroom": 5
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ぜったいねむりバターカレー",
+   "req": {
+    "cacao": 12,
+    "milk": 10,
+    "potato": 18,
+    "tomato": 15
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "タネばくだんナンカレー",
+   "req": {
+    "corn": 12,
+    "pumpkin": 12,
+    "nut": 15
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "あぶりテールカレー",
+   "req": {
+    "herb": 25,
+    "tail": 8
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "からくちネギもりカレー",
+   "req": {
+    "leek": 14,
+    "herb": 8,
+    "ginger": 10
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ピヨピヨパンチ辛口カレー",
+   "req": {
+    "herb": 11,
+    "honey": 11,
+    "coffee": 11
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "じゅうなんコーンシチュー",
+   "req": {
+    "milk": 8,
+    "potato": 8,
+    "corn": 14
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "おやこあいカレー",
+   "req": {
+    "potato": 4,
+    "apple": 11,
+    "egg": 8,
+    "honey": 12
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "キノコのほうしカレー",
+   "req": {
+    "potato": 9,
+    "mushroom": 14
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ビルドアップマメカレー",
+   "req": {
+    "soy": 12,
+    "meat": 6,
+    "egg": 4,
+    "herb": 4
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ほっこりホワイトシチュー",
+   "req": {
+    "milk": 10,
+    "potato": 8,
+    "mushroom": 4
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "とけるオムカレー",
+   "req": {
+    "egg": 10,
+    "tomato": 6
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "サンパワートマトカレー",
+   "req": {
+    "herb": 5,
+    "tomato": 10
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ひでりカツレツカレー",
+   "req": {
+    "meat": 10,
+    "oil": 5
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "満腹チーズバーグカレー",
+   "req": {
+    "milk": 8,
+    "meat": 8
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "マメバーグカレー",
+   "req": {
+    "meat": 7
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "ベイビィハニーカレー",
+   "req": {
+    "honey": 7
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "たんじゅんホワイトシチュー",
+   "req": {
+    "milk": 7
+   }
+  },
+  {
+   "cat": "curry",
+   "name": "とくせんリンゴカレー",
+   "req": {
+    "apple": 7
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "くさむすびサラダラップ",
+   "req": {
+    "tomato": 33,
+    "ginger": 36,
+    "avocado": 22,
+    "nut": 30
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ごろごろねっとうサラダ",
+   "req": {
+    "potato": 30,
+    "mushroom": 27,
+    "corn": 18,
+    "pumpkin": 20
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "じならしワカモレチップス",
+   "req": {
+    "soy": 22,
+    "herb": 30,
+    "corn": 25,
+    "avocado": 28
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "まけんきコーヒーサラダ",
+   "req": {
+    "meat": 28,
+    "potato": 22,
+    "oil": 22,
+    "coffee": 28
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "りんごさんヨーグルトサラダ",
+   "req": {
+    "milk": 18,
+    "apple": 28,
+    "egg": 35,
+    "tomato": 23
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "はなふぶきミモザサラダ",
+   "req": {
+    "meat": 12,
+    "potato": 15,
+    "oil": 17,
+    "egg": 25
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ニンジャサラダ",
+   "req": {
+    "soy": 19,
+    "leek": 15,
+    "ginger": 11,
+    "mushroom": 12
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ワカクササラダ",
+   "req": {
+    "potato": 9,
+    "oil": 22,
+    "tomato": 14,
+    "corn": 17
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "クロスチョップドサラダ",
+   "req": {
+    "meat": 15,
+    "egg": 20,
+    "tomato": 10,
+    "corn": 11
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ヤドンテールのペッパーサラダ",
+   "req": {
+    "oil": 15,
+    "herb": 10,
+    "tail": 10
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "めいそうスイートサラダ",
+   "req": {
+    "apple": 21,
+    "honey": 16,
+    "corn": 12
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "くだけるアボカドサラダ",
+   "req": {
+    "soy": 18,
+    "oil": 10,
+    "avocado": 14
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "キノコのほうしサラダ",
+   "req": {
+    "oil": 8,
+    "tomato": 8,
+    "mushroom": 17
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "オーバーヒートサラダ",
+   "req": {
+    "herb": 17,
+    "tomato": 8,
+    "ginger": 10
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "くいしんぼうポテトサラダ",
+   "req": {
+    "meat": 7,
+    "potato": 14,
+    "apple": 6,
+    "egg": 9
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ムラっけチョコミートサラダ",
+   "req": {
+    "cacao": 14,
+    "meat": 9
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "うるおいとうふサラダ",
+   "req": {
+    "soy": 15,
+    "tomato": 9
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ばかぢからワイルドサラダ",
+   "req": {
+    "meat": 9,
+    "potato": 3,
+    "egg": 5,
+    "ginger": 6
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "モーモーカプレーゼ",
+   "req": {
+    "milk": 12,
+    "oil": 5,
+    "tomato": 6
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "めんえきねぎサラダ",
+   "req": {
+    "leek": 10,
+    "ginger": 5
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "みだれづきコーンサラダ",
+   "req": {
+    "oil": 8,
+    "corn": 9
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "メロメロりんごのチーズサラダ",
+   "req": {
+    "milk": 5,
+    "oil": 3,
+    "apple": 15
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ねっぷうとうふサラダ",
+   "req": {
+    "soy": 10,
+    "herb": 6
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "ゆきかきシーザーサラダ",
+   "req": {
+    "milk": 10,
+    "meat": 6
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "あんみんトマトサラダ",
+   "req": {
+    "tomato": 8
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "マメハムサラダ",
+   "req": {
+    "meat": 8
+   }
+  },
+  {
+   "cat": "salad",
+   "name": "とくせんリンゴサラダ",
+   "req": {
+    "apple": 8
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "みつあつめチョコワッフル",
+   "req": {
+    "cacao": 21,
+    "oil": 28,
+    "honey": 38,
+    "corn": 28
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ドキドキこわいかおパンケーキ",
+   "req": {
+    "egg": 24,
+    "tomato": 29,
+    "honey": 32,
+    "pumpkin": 18
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ドオーのエクレア",
+   "req": {
+    "cacao": 30,
+    "milk": 26,
+    "honey": 22,
+    "coffee": 24
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "おいしいシッポロールケーキ",
+   "req": {
+    "soy": 22,
+    "egg": 33,
+    "tail": 10,
+    "nut": 26
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "スパークスパイスコーラ",
+   "req": {
+    "leek": 20,
+    "apple": 35,
+    "ginger": 20,
+    "coffee": 12
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "フラワーギフトマカロン",
+   "req": {
+    "cacao": 25,
+    "milk": 10,
+    "egg": 25,
+    "honey": 17
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "おちゃかいコーンスコーン",
+   "req": {
+    "milk": 9,
+    "apple": 20,
+    "ginger": 20,
+    "corn": 18
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "グラスミキサースムージー",
+   "req": {
+    "milk": 14,
+    "tomato": 16,
+    "avocado": 18
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "プリンのプリンアラモード",
+   "req": {
+    "milk": 10,
+    "apple": 10,
+    "egg": 15,
+    "honey": 20
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "かたやぶりコーンティラミス",
+   "req": {
+    "milk": 12,
+    "corn": 14,
+    "coffee": 14
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "はやおきコーヒーゼリー",
+   "req": {
+    "milk": 14,
+    "honey": 12,
+    "coffee": 16
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "だいばくはつポップコーン",
+   "req": {
+    "milk": 7,
+    "oil": 14,
+    "corn": 15
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ちからもちソイドーナッツ",
+   "req": {
+    "soy": 16,
+    "cacao": 7,
+    "oil": 12
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ネロリのデトックスティー",
+   "req": {
+    "apple": 15,
+    "ginger": 11,
+    "mushroom": 9
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ふくつのジンジャークッキー",
+   "req": {
+    "cacao": 5,
+    "egg": 4,
+    "honey": 14,
+    "ginger": 12
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "あくまのキッスフルーツオレ",
+   "req": {
+    "cacao": 8,
+    "milk": 9,
+    "apple": 11,
+    "honey": 7
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "はなびらのまいチョコタルト",
+   "req": {
+    "cacao": 11,
+    "apple": 11
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "あまいかおりチョコケーキ",
+   "req": {
+    "cacao": 8,
+    "milk": 7,
+    "honey": 9
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "はりきりプロテインスムージー",
+   "req": {
+    "soy": 15,
+    "cacao": 8
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "おおきいマラサダ",
+   "req": {
+    "milk": 7,
+    "oil": 10,
+    "honey": 6
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "マイペースやさいジュース",
+   "req": {
+    "apple": 7,
+    "tomato": 9
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "かるわざソイケーキ",
+   "req": {
+    "soy": 7,
+    "egg": 8
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ひのこのジンジャーティー",
+   "req": {
+    "apple": 7,
+    "ginger": 9
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "じゅくせいスイートポテト",
+   "req": {
+    "milk": 5,
+    "potato": 9
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "ねがいごとアップルパイ",
+   "req": {
+    "milk": 4,
+    "apple": 12
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "クラフトサイコソーダ",
+   "req": {
+    "honey": 9
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "とくせんリンゴジュース",
+   "req": {
+    "apple": 8
+   }
+  },
+  {
+   "cat": "dessert",
+   "name": "モーモーホットミルク",
+   "req": {
+    "milk": 7
+   }
+  }
+ ]
+}
