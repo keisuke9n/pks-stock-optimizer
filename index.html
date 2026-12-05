@@ -114,6 +114,7 @@ pre{white-space:pre-wrap;background:light-dark(#f7eed6,#2f281f);border-radius:12
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:11px;opacity:.85}
 .bar s{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;text-decoration:none}
 .ing .t{text-align:right;font-weight:800;font-size:18px}
+.zhead{margin-top:14px;font-weight:800;font-size:14px;color:var(--mute)}.ing.zero{opacity:.62}.ing.zero .t{font-size:15px}.znote{grid-area:bar;font-size:12px;color:var(--mute)}
 .ihead{font-size:12px;color:var(--mute);border:0;padding:0}.ihead span{text-align:right}.ihead span:first-child{text-align:left}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 10px}.legend i{display:inline-block;width:3px;height:12px;margin-right:4px;vertical-align:middle}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -215,16 +216,51 @@ function model(p){
   if(wMin){const z={obj:1};for(const c of cats)z['e_'+c]=1;V.z=z}
   return {optimize:'obj',opType:'max',constraints:C,variables:V,ints,options:{timeout:6000}};
 }
-function solve(p){
-  const res=window.solver.Solve(model(p)),cats=p.cats||CATS.map(c=>c[0]),plan={stock:{},cats:{}};
+// 回数 counts[c][recipeId] から献立と在庫を組み立てる（在庫は各カテゴリ必要量の最大）
+function build(p,counts){
+  const cats=p.cats||CATS.map(c=>c[0]),plan={stock:{},cats:{},counts};
   for(const c of cats){const items=[],use={};let E=0;
-    for(const r of p.R.filter(r=>r.cat===c)){const n=Math.round(res['y_'+r.id]||0);if(!n)continue;
+    for(const r of p.R.filter(r=>r.cat===c)){const n=counts[c][r.id]||0;if(!n)continue;
       items.push({r,n});E+=n*r.e;for(const k in r.req)use[k]=(use[k]||0)+n*r.req[k]}
-    items.sort((a,b)=>b.r.e-a.r.e);plan.cats[c]={items,E,use}}
+    items.sort((a,b)=>b.r.e-a.r.e);plan.cats[c]={items,E,use,meals:items.reduce((a,it)=>a+it.n,0)}}
   for(const {id:k} of ING)plan.stock[k]=Math.max(0,...cats.map(c=>plan.cats[c].use[k]||0));
   plan.total=Object.values(plan.stock).reduce((a,b)=>a+b,0);
   plan.min=Math.min(...cats.map(c=>plan.cats[c].E));plan.avg=cats.reduce((a,c)=>a+plan.cats[c].E,0)/cats.length;
   return plan;
+}
+const valid=(p,pl)=>pl.total<=p.T&&Object.values(pl.cats).every(x=>x.meals<=MEALS);
+const objv=(p,pl)=>p.mode==='avg'?pl.avg:pl.min+0.02*pl.avg;
+// 制約を破った解を、目的の損失あたり減る在庫が最も大きい1回分から外して直す
+function repair(p,plan){
+  const counts=plan.counts;let pl=plan,guard=0;
+  while(!valid(p,pl)&&guard++<3000){
+    let best=null;
+    for(const c in counts)for(const id in counts[c]){if(!counts[c][id])continue;
+      counts[c][id]--;const q=build(p,counts);counts[c][id]++;
+      const over=pl.cats[c].meals>MEALS,score=(over?1e9:0)+(pl.total-q.total)/(objv(p,pl)-objv(p,q)+1);
+      if(!best||score>best.score)best={c,id,score}}
+    if(!best)break;counts[best.c][best.id]--;pl=build(p,counts)}
+  return pl;
+}
+// 予備の貪欲法：いちばん低いカテゴリから、増える在庫あたりのエナジーが最大の1回分を足していく
+function greedy(p){
+  const cats=p.cats||CATS.map(c=>c[0]),counts=Object.fromEntries(cats.map(c=>[c,{}]));let pl=build(p,counts);
+  for(let g=0;g<cats.length*MEALS;g++){
+    const order=[...cats].sort((a,b)=>p.mode==='avg'?0:pl.cats[a].E-pl.cats[b].E);let done=false;
+    for(const c of order){if(pl.cats[c].meals>=MEALS)continue;let best=null;
+      for(const r of p.R.filter(r=>r.cat===c)){counts[c][r.id]=(counts[c][r.id]||0)+1;const q=build(p,counts);counts[c][r.id]--;
+        if(q.total>p.T)continue;const sc=r.e/(q.total-pl.total+1);if(!best||sc>best.sc)best={id:r.id,sc}}
+      if(best){counts[c][best.id]=(counts[c][best.id]||0)+1;pl=build(p,counts);done=true;break}}
+    if(!done)break}
+  return pl;
+}
+const TIMEOUT=+new URLSearchParams(location.search).get('timeout')||6000;
+function solve(p){
+  const cats=p.cats||CATS.map(c=>c[0]),t0=performance.now(),res=window.solver.Solve(model(p)),slow=performance.now()-t0>=TIMEOUT-150;
+  const counts={};for(const c of cats){counts[c]={};for(const r of p.R.filter(r=>r.cat===c)){const v=+res['y_'+r.id]||0;counts[c][r.id]=Math.max(0,Math.floor(v+1e-6))}}
+  let plan=build(p,counts),flag=null;
+  if(!res.feasible||!valid(p,plan)){const a=repair(p,plan),g=greedy(p);plan=objv(p,a)>=objv(p,g)?a:g;flag='repaired'}else if(slow)flag='timeout';
+  plan.flag=flag;return plan;
 }
 const P=()=>({T:S.T,mode:S.mode,R:active()});
 
@@ -252,9 +288,12 @@ function render(plan,solo,p){
   $('cats').innerHTML=CATS.map(([c,n,col])=>{const E=plan.cats[c].E,s=solo[c],gap=E>0?(s/E-1)*100:0;
     return `<div class="cat ${c===lowC?'low':''}" style="--c:${col}">${c===lowC?'<span class="tag">いちばん低い</span>':''}<b style="color:${col}">${n}の週</b><div class="e num">${fmt(E)}</div><div class="mute">先読みできた場合 ${fmt(s)}${gap>0.05?`（+${gap.toFixed(1)}%）`:'（同じ）'}</div></div>`}).join('');
   const mx=Math.max(1,...Object.values(plan.stock));
+  const usedBy=new Set(p.R.flatMap(r=>Object.keys(r.req)));
+  const zeros=ING.filter(({id})=>!plan.stock[id]).sort((a,b)=>usedBy.has(b.id)-usedBy.has(a.id));
   $('shelf').innerHTML=ING.filter(({id})=>plan.stock[id]>0).map(({id:k,short:n,color:col})=>{const t=plan.stock[k];
     const marks=CATS.map(([c,,cc])=>{const u=plan.cats[c].use[k]||0;return u?`<s style="left:calc(${u/mx*100}% - 2px);background:${cc}"></s>`:''}).join('');
     return `<div class="ing"><span class="nm"><span class="dot" style="background:${col}"></span>${esc(n)}</span><span class="bar"><i style="width:${t/mx*100}%;background:${col}"></i>${marks}</span><span class="t num">${t}</span></div>`}).join('')||'<p class="mute">総量が少ないか、レシピが未入力のため、作れるレシピがありません。</p>';
+  $('shelf').innerHTML+=zeros.length?`<div class="zhead">集めなくていい食材（目標0）</div>`+zeros.map(({id:k,short:n,color:col})=>`<div class="ing zero"><span class="nm"><span class="dot" style="background:${col}"></span>${esc(n)}</span><span class="znote">${usedBy.has(k)?'上位レシピで使うが、今回の総量では見送り':'上位レシピでは使わない'}</span><span class="t num">0</span></div>`).join(''):'';
   $('tot').textContent=`目標の合計 ${fmt(plan.total)}個（上限 ${fmt(p.T)}）。印の位置は各カテゴリでの必要量、棒の長さはその最大＝在庫目標です。`;
   $('menus').innerHTML=CATS.map(([c,n,col])=>{const pc=plan.cats[c],items=pc.items;
     const rank=Object.fromEntries(p.R.filter(r=>r.cat===c).sort((a,b)=>b.e-a.e).map((r,i)=>[r.id,i]));
@@ -270,11 +309,12 @@ let curveTok=0,curveData=null;
 async function curve(p){
   const tok=++curveTok;$('curvenote').textContent='計算中…';
   const pts=[];
-  for(let T=100;T<=1000;T+=100){await new Promise(r=>setTimeout(r,0));if(tok!==curveTok)return;const pl=solve({...p,T});pts.push([T,pl.min,pl.avg])}
+  for(let T=100;T<=1000;T+=100){await new Promise(r=>setTimeout(r,0));if(tok!==curveTok)return;const pl=solve({...p,T});pts.push([T,pl.min,pl.avg,pl.flag])}
   await new Promise(r=>setTimeout(r,0));if(tok!==curveTok)return;
-  const sat=solve({...p,T:1e6});curveData={pts,T:p.T};drawCurve();
+  const sat=solve({...p,T:1e6});curveData={pts,T:p.T};drawCurve();const approx=pts.some(q=>q[3])||sat.flag;
   const at=pts.find(q=>q[0]>=p.T)||pts[pts.length-1],next=pts.find(q=>q[0]>=p.T+100);
   $('curvenote').textContent=sat.total>0?`全${MEALS}食を上位レシピで埋めるには約${fmt(sat.total)}個（最悪週 ${fmt(sat.min)}）。`+(next?`いまの総量から100個増やすと、最悪週は約${fmt(Math.max(0,next[1]-at[1]))}増えます。`:''):'レシピを入力すると表示されます。';
+  if(approx)$('curvenote').textContent+=' 一部の点は時間内に解き切れず近似値です。';
 }
 const chart=$('chart');
 function drawCurve(){
@@ -297,6 +337,8 @@ function run(){
     const p=P(),miss=CATS.filter(([c])=>!p.R.some(r=>r.cat===c)).map(c=>c[1]);
     $('status').textContent=miss.length?`${miss.join('・')}に有効なレシピがありません（料理名とエナジーを入れてください）。`:'';$('status').className='mute'+(miss.length?' bad':'');
     const plan=solve(p),solo={};for(const [c] of CATS)solo[c]=p.R.some(r=>r.cat===c)?solve({...p,cats:[c]}).min:0;
+    if(plan.flag){const w=plan.flag==='repaired'?'計算が時間内に終わらなかったため、総量の上限を守るよう自動で調整した近似解を表示しています。':'計算が時間内に終わらなかったため、最適とは限りません（総量の上限は守っています）。';
+      $('status').textContent=($('status').textContent?$('status').textContent+' ':'')+w;$('status').className='mute bad'}
     last=plan;render(plan,solo,p);$('jump').textContent=`結果を見る（最悪の週 ${fmt(plan.min)}）↓`;curve(p);
   },200);
 }
@@ -331,7 +373,7 @@ function bind(){
   $('exportJson').addEventListener('click',e=>{const o=Object.fromEntries(CATS.map(([c])=>[c,(S.picks[c]||[]).filter(p=>p&&BY[p.name]).map(p=>({name:p.name,energy:+p.energy||0}))]));copyText(e.target,JSON.stringify(o,null,1),'いまの入力をJSONでコピー')});
   $('copyPrompt').addEventListener('click',e=>copyText(e.target,PROMPT,'定型文をコピー'));
   $('copy').addEventListener('click',e=>{if(!last)return;
-    const txt=`来週ストック目標（総量${S.T}）\n`+ING.filter(({id})=>last.stock[id]>0).map(({id,name})=>`${name} ${last.stock[id]}`).join('\n');
+    const txt=`来週ストック目標（総量${S.T}）\n`+ING.filter(({id})=>last.stock[id]>0).map(({id,name})=>`${name} ${last.stock[id]}`).join('\n')+(ING.some(({id})=>!last.stock[id])?'\n目標0: '+ING.filter(({id})=>!last.stock[id]).map(i=>i.short).join('、'):'');
     copyText(e.target,txt,'メモ用にコピー')});
 }
 async function init(){
