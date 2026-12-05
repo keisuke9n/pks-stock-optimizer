@@ -12,7 +12,7 @@
    IDEA: 週の頭に貼る「鍋の仕込みメモ」— 揃える食材の棚と、3カテゴリ×21食の献立
    PICTURE: 食材棚のバー（3カテゴリの必要量の印つき）と21食のドット献立
    COLOUR and TYPE: 鍋の黄色が地、白い札、カテゴリ3色（カレー橙/サラダ緑/デザート桃）。M PLUS Rounded 1c
-   LAYOUT: 黄の帯に設定→上位レシピ入力→最悪週の数字→食材棚→献立→総量カーブ→前提 */
+   LAYOUT: 黄の帯に総量と目的→上位レシピ入力→最悪週の数字→食材棚→献立→総量カーブ→前提 */
 :root{color-scheme:light dark;--bg:light-dark(#fff4d4,#1a1611);--panel:light-dark(#fffdf7,#27211a);--ink:light-dark(#3a2f25,#f4ecdc);--mute:light-dark(#7d6e62,#a99b88);--line:light-dark(#efdcae,#3b3227);--yel:light-dark(#ffc53d,#4d3b10);--acc:light-dark(#128a4c,#2fc275);--cu:#e0642c;--sa:#2c9a4c;--de:#c94b8c;--warn:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -46,10 +46,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="ctrl">
     <div class="f big"><label for="T">食材の総量（月曜4時までに持っておく合計）</label>
       <div class="row"><input type="range" id="Tr" min="100" max="1000" step="20" aria-label="総量スライダー"><input type="number" id="T" min="100" max="1000" step="20" inputmode="numeric"></div></div>
-    <div class="f"><label for="cap">鍋の容量</label><input type="number" id="cap" min="1" inputmode="numeric"></div>
-    <div class="f"><label for="sunMul">日曜の容量倍率</label><input type="number" id="sunMul" min="1" step="0.5" inputmode="decimal"></div>
-    <div class="f"><label for="wd">平日の料理回数</label><input type="number" id="wd" min="0" inputmode="numeric"></div>
-    <div class="f"><label for="sun">日曜の料理回数</label><input type="number" id="sun" min="0" inputmode="numeric"></div>
     <div class="f big"><span class="lab">最適化の目的</span><div class="seg" id="mode">
       <button type="button" data-v="min">最悪の週を最大化（おすすめ）</button><button type="button" data-v="avg">3種の平均を最大化</button></div></div>
   </div>
@@ -110,25 +106,24 @@ pre{white-space:pre-wrap;background:light-dark(#f7eed6,#2f281f);border-radius:12
 
 <style>
 .shelf{display:grid;gap:6px}
-.ing{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em 5.5em 3.8em;grid-template-areas:'nm bar t in nd';gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
-.ing>.nm{grid-area:nm}.ing>.bar{grid-area:bar}.ing>.t{grid-area:t}.ing>input{grid-area:in}.ing>.need{grid-area:nd}
-.ihead>:nth-child(1){grid-area:nm}.ihead>:nth-child(2){grid-area:bar}.ihead>:nth-child(3){grid-area:t}.ihead>:nth-child(4){grid-area:in}.ihead>:nth-child(5){grid-area:nd}
+.ing{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;grid-template-areas:'nm bar t';gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ing>.nm{grid-area:nm}.ing>.bar{grid-area:bar}.ing>.t{grid-area:t}
+.ihead>:nth-child(1){grid-area:nm}.ihead>:nth-child(2){grid-area:bar}.ihead>:nth-child(3){grid-area:t}
 .ing .nm{display:flex;gap:6px;align-items:center;font-weight:800;font-size:15px}.dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.12)}
 .bar{position:relative;height:22px;background:light-dark(#f6ecd2,#332a20);border-radius:11px}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:11px;opacity:.85}
 .bar s{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;text-decoration:none}
-.ing .t{text-align:right;font-weight:800;font-size:18px}.ing input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:transparent;min-height:40px;text-align:right}
-.ing .need{text-align:right;font-weight:800}.ing .need.ok{color:var(--acc)}
-.ihead{font-size:12px;color:var(--mute);border:0;padding:0}.ihead span{text-align:right}
+.ing .t{text-align:right;font-weight:800;font-size:18px}
+.ihead{font-size:12px;color:var(--mute);border:0;padding:0}.ihead span{text-align:right}.ihead span:first-child{text-align:left}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 10px}.legend i{display:inline-block;width:3px;height:12px;margin-right:4px;vertical-align:middle}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
-@media(max-width:600px){.ing{grid-template-columns:minmax(0,1fr) 3.2em 5em 3.2em;grid-template-areas:'nm t in nd' 'bar bar bar bar';gap:4px 8px}.ihead{grid-template-areas:'nm t in nd'}.ihead>:nth-child(2){display:none}.ing .t{font-size:16px}.bar{height:14px}}
+@media(max-width:600px){.ing{grid-template-columns:minmax(0,1fr) 4em;grid-template-areas:'nm t' 'bar bar';gap:4px 8px}.ihead{grid-template-areas:'nm t'}.ihead>:nth-child(2){display:none}.ing .t{font-size:16px}.bar{height:14px}}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="card">
     <div class="tools"><h2 style="margin:0">揃える食材</h2><button class="btn" id="copy" type="button">メモ用にコピー</button></div>
     <div class="legend"><span><i style="background:var(--cu)"></i>カレーで使う量</span><span><i style="background:var(--sa)"></i>サラダ</span><span><i style="background:var(--de)"></i>デザート</span><span>棒＝目標（3種の最大）</span></div>
-    <div class="ing ihead"><span>食材</span><span></span><span>目標</span><span>いま在庫</span><span>あと</span></div>
+    <div class="ing ihead"><span>食材</span><span></span><span>目標</span></div>
     <div class="shelf" id="shelf"></div>
     <p class="mute" id="tot"></p>
   </div>
@@ -136,16 +131,13 @@ pre{white-space:pre-wrap;background:light-dark(#f7eed6,#2f281f);border-radius:12
 
 <style>
 .menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0}
-.day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute)}.day.sun{background:light-dark(#fff0c2,#3a2f14);border-radius:10px}
 .meal{width:clamp(18px,4.2vw,24px);aspect-ratio:1;border-radius:50%;border:2px solid var(--line);flex:none}
-.flat{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.flat{display:grid;grid-template-columns:repeat(7,auto);justify-content:start;gap:5px;margin:10px 0}
 .items{list-style:none;margin:0;padding:0}.items li{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px dashed var(--line);font-size:15px}.items li .num{margin-left:auto;font-weight:800}
-.items .when{font-size:12px;border-radius:6px;padding:0 6px;background:light-dark(#f3ead3,#3a3126);white-space:nowrap}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>来たカテゴリ別の献立</h2>
-  <p class="mute" style="margin-top:-6px">鍋容量を超える大型レシピは日曜（容量×倍率）に回します。灰色の枠はストック外＝その週に拾った食材で作る回。</p>
+  <p class="mute" style="margin-top:-6px">1週21食のうち、ストックから作る回を色で示します。灰色はストック外＝その週に拾った食材で作る回です。</p>
   <div class="menus" id="menus"></div>
 </div></section>
 
@@ -165,7 +157,7 @@ pre{white-space:pre-wrap;background:light-dark(#f7eed6,#2f281f);border-radius:12
 </style>
 <section class="band" style="padding-top:0"><div class="wrap" style="display:grid;gap:12px">
   <div class="card notes"><h2>前提と限界</h2><ul>
-    <li>週の料理カテゴリはランダムで週内固定、日曜は鍋容量2倍、という仕様が前提です（倍率と回数は上で変更できます）。</li>
+    <li>週の料理カテゴリはランダムで週内固定、1週は21食。鍋の容量は「料理パワーアップ」などで足りる前提で、どのレシピもいつでも作れるものとして計算します。</li>
     <li>エナジーはレシピ画面に出ている値（レシピLv込み）をそのまま使います。追加食材・大成功・フィールドやイベントの倍率は入れていません。倍率はどのカテゴリにも同じく掛かるので、在庫の配分は変わりません。</li>
     <li>週の途中で拾う食材は計算に入れていません。「月曜の時点でこれだけあれば、拾い分に頼らずこの献立が組める」という多めの目標です。</li>
     <li>計算は整数計画（各レシピを週に何回作るか）で厳密に解いています。</li>
@@ -195,7 +187,8 @@ const fmt=n=>Math.round(n).toLocaleString('ja-JP');
 const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)&&n>=0?n:d};
 const norm=s=>String(s||'').normalize('NFKC').replace(/[\s・･「」『』"”“]/g,'');
 const sampleP=()=>Object.fromEntries(CATS.map(([c])=>[c,SAMPLE[c].map(([name,energy])=>({name,energy}))]));
-const DEF={T:800,cap:84,sunMul:2,wd:18,sun:3,mode:'min',picks:sampleP(),have:{},sample:true};
+const MEALS=21;
+const DEF={T:800,mode:'min',picks:sampleP(),sample:true};
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){S={...DEF}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
 let D=null,ING=[],IN={},BY={};
@@ -210,13 +203,13 @@ function active(){
   return out;
 }
 function model(p){
-  const cats=p.cats||CATS.map(c=>c[0]),C={total:{max:p.T}},V={},ints={},sunCap=Math.floor(p.cap*p.sunMul);
+  const cats=p.cats||CATS.map(c=>c[0]),C={total:{max:p.T}},V={},ints={};
   for(const {id:k} of ING){const v={total:1,obj:-0.0005};for(const c of cats){v['u_'+c+'_'+k]=-1;C['u_'+c+'_'+k]={max:0}}V['s_'+k]=v}
   const wMin=p.mode==='avg'?0:1,wAvg=(p.mode==='avg'?1:0.02)/cats.length;
   for(const c of cats){
-    C['e_'+c]={max:0};C['all_'+c]={max:p.wd+p.sun};C['big_'+c]={max:p.sun};
-    for(const r of p.R.filter(r=>r.cat===c&&(size(r)<=p.cap||(p.sun>0&&size(r)<=sunCap)))){
-      const v={obj:wAvg*r.e/1000,['e_'+c]:-r.e/1000,['all_'+c]:1};if(size(r)>p.cap)v['big_'+c]=1;
+    C['e_'+c]={max:0};C['all_'+c]={max:MEALS};
+    for(const r of p.R.filter(r=>r.cat===c)){
+      const v={obj:wAvg*r.e/1000,['e_'+c]:-r.e/1000,['all_'+c]:1};
       for(const k in r.req)v['u_'+c+'_'+k]=r.req[k];V['y_'+r.id]=v;ints['y_'+r.id]=1}
   }
   if(wMin){const z={obj:1};for(const c of cats)z['e_'+c]=1;V.z=z}
@@ -226,21 +219,19 @@ function solve(p){
   const res=window.solver.Solve(model(p)),cats=p.cats||CATS.map(c=>c[0]),plan={stock:{},cats:{}};
   for(const c of cats){const items=[],use={};let E=0;
     for(const r of p.R.filter(r=>r.cat===c)){const n=Math.round(res['y_'+r.id]||0);if(!n)continue;
-      items.push({r,n,big:size(r)>p.cap});E+=n*r.e;for(const k in r.req)use[k]=(use[k]||0)+n*r.req[k]}
+      items.push({r,n});E+=n*r.e;for(const k in r.req)use[k]=(use[k]||0)+n*r.req[k]}
     items.sort((a,b)=>b.r.e-a.r.e);plan.cats[c]={items,E,use}}
   for(const {id:k} of ING)plan.stock[k]=Math.max(0,...cats.map(c=>plan.cats[c].use[k]||0));
   plan.total=Object.values(plan.stock).reduce((a,b)=>a+b,0);
   plan.min=Math.min(...cats.map(c=>plan.cats[c].E));plan.avg=cats.reduce((a,c)=>a+plan.cats[c].E,0)/cats.length;
   return plan;
 }
-const P=()=>({T:S.T,cap:S.cap,sunMul:S.sunMul,wd:Math.round(S.wd),sun:Math.round(S.sun),mode:S.mode,R:active()});
+const P=()=>({T:S.T,mode:S.mode,R:active()});
 
 function slotInfo(c,i){
   const p=S.picks[c]?.[i],r=p&&BY[p.name];if(!r)return['',''];
-  const t=size(r),sc=Math.floor(S.cap*S.sunMul);
-  const where=t<=S.cap?'平日OK':t<=sc&&S.sun>0?'日曜のみ':'鍋に入らない';
-  const txt=`計${t}個・${where}｜`+Object.entries(r.req).map(([k,v])=>IN[k].short+v).join(' ');
-  return [txt,(where==='鍋に入らない'||!(+p.energy>0))?'bad':''];
+  const txt=`計${size(r)}個｜`+Object.entries(r.req).map(([k,v])=>IN[k].short+v).join(' ');
+  return [txt,+p.energy>0?'':'bad'];
 }
 function renderPicks(){
   $('samplenote').hidden=!S.sample;
@@ -261,21 +252,17 @@ function render(plan,solo,p){
   $('cats').innerHTML=CATS.map(([c,n,col])=>{const E=plan.cats[c].E,s=solo[c],gap=E>0?(s/E-1)*100:0;
     return `<div class="cat ${c===lowC?'low':''}" style="--c:${col}">${c===lowC?'<span class="tag">いちばん低い</span>':''}<b style="color:${col}">${n}の週</b><div class="e num">${fmt(E)}</div><div class="mute">先読みできた場合 ${fmt(s)}${gap>0.05?`（+${gap.toFixed(1)}%）`:'（同じ）'}</div></div>`}).join('');
   const mx=Math.max(1,...Object.values(plan.stock));
-  $('shelf').innerHTML=ING.filter(({id})=>plan.stock[id]>0||(S.have[id]>0)).map(({id:k,short:n,color:col})=>{const t=plan.stock[k],h=+S.have[k]||0,need=Math.max(0,t-h);
+  $('shelf').innerHTML=ING.filter(({id})=>plan.stock[id]>0).map(({id:k,short:n,color:col})=>{const t=plan.stock[k];
     const marks=CATS.map(([c,,cc])=>{const u=plan.cats[c].use[k]||0;return u?`<s style="left:calc(${u/mx*100}% - 2px);background:${cc}"></s>`:''}).join('');
-    return `<div class="ing"><span class="nm"><span class="dot" style="background:${col}"></span>${esc(n)}</span><span class="bar"><i style="width:${t/mx*100}%;background:${col}"></i>${marks}</span><span class="t num">${t}</span><input type="number" min="0" inputmode="numeric" data-k="${k}" value="${h||''}" placeholder="0" aria-label="${esc(n)}の在庫"><span class="need num ${need?'':'ok'}">${need?need:'✓'}</span></div>`}).join('')||'<p class="mute">総量が少ないか、レシピが未入力のため、作れるレシピがありません。</p>';
-  const rest=ING.reduce((a,{id})=>a+Math.max(0,plan.stock[id]-(+S.have[id]||0)),0);
-  $('tot').textContent=`目標の合計 ${fmt(plan.total)}個（上限 ${fmt(p.T)}）・あと集める ${fmt(rest)}個。印の位置は各カテゴリでの必要量、棒の長さはその最大＝在庫目標です。`;
+    return `<div class="ing"><span class="nm"><span class="dot" style="background:${col}"></span>${esc(n)}</span><span class="bar"><i style="width:${t/mx*100}%;background:${col}"></i>${marks}</span><span class="t num">${t}</span></div>`}).join('')||'<p class="mute">総量が少ないか、レシピが未入力のため、作れるレシピがありません。</p>';
+  $('tot').textContent=`目標の合計 ${fmt(plan.total)}個（上限 ${fmt(p.T)}）。印の位置は各カテゴリでの必要量、棒の長さはその最大＝在庫目標です。`;
   $('menus').innerHTML=CATS.map(([c,n,col])=>{const pc=plan.cats[c],items=pc.items;
     const rank=Object.fromEntries(p.R.filter(r=>r.cat===c).sort((a,b)=>b.e-a.e).map((r,i)=>[r.id,i]));
-    const wd=Array(p.wd).fill(null),sn=Array(p.sun).fill(null),small=[];
-    for(const it of items)for(let i=0;i<it.n;i++){if(it.big){const j=sn.indexOf(null);if(j>=0)sn[j]=it.r}else small.push(it.r)}
-    for(const r of small){let j=wd.indexOf(null);if(j>=0){wd[j]=r;continue}j=sn.indexOf(null);if(j>=0)sn[j]=r}
+    const slots=[];for(const it of items)for(let i=0;i<it.n;i++)slots.push(it.r);while(slots.length<MEALS)slots.push(null);
     const fill=r=>`background:color-mix(in srgb,${col} ${shade(rank[r.id])}%,transparent);border-color:${col}`;
     const dotOf=r=>`<span class="meal" style="${r?fill(r):''}" title="${r?esc(r.name):'ストック外'}"></span>`;
-    const grid=p.wd===18&&p.sun===3?'<div class="days">'+['月','火','水','木','金','土'].map((d,i)=>`<div class="day">${d}${wd.slice(i*3,i*3+3).map(dotOf).join('')}</div>`).join('')+`<div class="day sun">日${sn.map(dotOf).join('')}</div></div>`
-      :'<div class="flat">'+wd.map(dotOf).join('')+sn.map(dotOf).join('')+'</div>';
-    const list=items.length?items.map(it=>`<li><span class="meal" style="${fill(it.r)};width:16px"></span>${esc(it.r.name)}<span class="when">${it.big?'日曜のみ':'平日OK'}</span><span class="num">×${it.n}</span></li>`).join(''):'<li class="mute">ストックからは作らない</li>';
+    const used=MEALS-slots.filter(x=>!x).length,grid='<div class="flat">'+slots.map(dotOf).join('')+`</div><div class="mute">21食中 ${used}食をストックから</div>`;
+    const list=items.length?items.map(it=>`<li><span class="meal" style="${fill(it.r)};width:16px"></span>${esc(it.r.name)}<span class="num">×${it.n}</span></li>`).join(''):'<li class="mute">ストックからは作らない</li>';
     return `<div class="card"><b style="color:${col}">${n}の週</b> <span class="num" style="float:right;font-weight:800">${fmt(pc.E)}</span>${grid}<ul class="items">${list}</ul></div>`}).join('');
 }
 
@@ -287,7 +274,7 @@ async function curve(p){
   await new Promise(r=>setTimeout(r,0));if(tok!==curveTok)return;
   const sat=solve({...p,T:1e6});curveData={pts,T:p.T};drawCurve();
   const at=pts.find(q=>q[0]>=p.T)||pts[pts.length-1],next=pts.find(q=>q[0]>=p.T+100);
-  $('curvenote').textContent=sat.total>0?`全${p.wd+p.sun}食を上位レシピで埋めるには約${fmt(sat.total)}個（最悪週 ${fmt(sat.min)}）。`+(next?`いまの総量から100個増やすと、最悪週は約${fmt(Math.max(0,next[1]-at[1]))}増えます。`:''):'レシピを入力すると表示されます。';
+  $('curvenote').textContent=sat.total>0?`全${MEALS}食を上位レシピで埋めるには約${fmt(sat.total)}個（最悪週 ${fmt(sat.min)}）。`+(next?`いまの総量から100個増やすと、最悪週は約${fmt(Math.max(0,next[1]-at[1]))}増えます。`:''):'レシピを入力すると表示されます。';
 }
 const chart=$('chart');
 function drawCurve(){
@@ -330,23 +317,21 @@ function importJson(txt){
 }
 async function copyText(btn,txt,label){try{await navigator.clipboard.writeText(txt);btn.textContent='コピーしました'}catch(_){btn.textContent='コピーできませんでした'}setTimeout(()=>btn.textContent=label,1800)}
 
-function syncInputs(){$('T').value=S.T;$('Tr').value=S.T;for(const k of ['cap','sunMul','wd','sun'])$(k).value=S[k];
+function syncInputs(){$('T').value=S.T;$('Tr').value=S.T;
   for(const b of $('mode').children)b.setAttribute('aria-pressed',String(b.dataset.v===S.mode))}
 function bind(){
   $('Tr').addEventListener('input',e=>{S.T=clampT(num(e.target.value,800));$('T').value=S.T;save();run()});
   $('T').addEventListener('change',e=>{S.T=clampT(num(e.target.value,S.T));syncInputs();save();run()});
-  for(const k of ['cap','sunMul','wd','sun'])$(k).addEventListener('input',e=>{const v=num(e.target.value,null);if(v===null)return;S[k]=k==='sunMul'?Math.max(1,v):Math.round(v);save();renderPicks();run()});
   $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;syncInputs();save();run()});
   $('picks').addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT')setPick(t.dataset.c,+t.dataset.i,{name:t.value})});
   $('picks').addEventListener('input',e=>{const t=e.target;if(t.tagName==='INPUT')setPick(t.dataset.c,+t.dataset.i,{energy:num(t.value,0)})});
-  $('shelf').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.have[k]=num(e.target.value,0);save();run()});
   $('sample').addEventListener('click',()=>{S.picks=sampleP();S.sample=true;save();renderPicks();run()});
   $('clear').addEventListener('click',()=>{S.picks={curry:[],salad:[],dessert:[]};S.sample=false;save();renderPicks();run()});
   $('loadJson').addEventListener('click',()=>importJson($('json').value));
   $('exportJson').addEventListener('click',e=>{const o=Object.fromEntries(CATS.map(([c])=>[c,(S.picks[c]||[]).filter(p=>p&&BY[p.name]).map(p=>({name:p.name,energy:+p.energy||0}))]));copyText(e.target,JSON.stringify(o,null,1),'いまの入力をJSONでコピー')});
   $('copyPrompt').addEventListener('click',e=>copyText(e.target,PROMPT,'定型文をコピー'));
   $('copy').addEventListener('click',e=>{if(!last)return;
-    const txt=`来週ストック目標（総量${S.T}）\n`+ING.filter(({id})=>last.stock[id]>0).map(({id,name})=>{const h=+S.have[id]||0;return `${name} ${last.stock[id]}`+(h?`（あと${Math.max(0,last.stock[id]-h)}）`:'')}).join('\n');
+    const txt=`来週ストック目標（総量${S.T}）\n`+ING.filter(({id})=>last.stock[id]>0).map(({id,name})=>`${name} ${last.stock[id]}`).join('\n');
     copyText(e.target,txt,'メモ用にコピー')});
 }
 async function init(){
